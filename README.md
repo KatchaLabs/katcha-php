@@ -21,13 +21,15 @@ This package supports `PHP 7.3+`.
 Require this package with composer:
 
 ```bash
-composer install
+composer require katcha/katcha-php
 ```
 
 ## Configuration
 
 You can create a new instance by passing the SiteKey and SecretKey from your API.
 You can get that at https://docs.katcha.eu/
+
+Set `KATCHA_VERIFY_URL` in your server environment to the HTTPS verification URL supplied by your Katcha operator.
 
 ```php
 use Mohammadv184\Katcha\Katcha;
