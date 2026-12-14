@@ -9,8 +9,7 @@
     ],
     "authors": [
         {
-            "name": "Mohammad Abbasi",
-            "email": "mohammad.v184@gmail.com"
+            "name": "Katcha"
         }
     ],
     "require": {
@@ -24,12 +23,12 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Mohammadv184\\Katcha\\": "src"
+            "Katcha\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Mohammadv184\\Katcha\\Tests\\": "tests"
+            "Katcha\\Tests\\": "tests"
         }
     },
     "scripts": {

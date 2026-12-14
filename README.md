@@ -13,6 +13,7 @@ This package supports `PHP 7.3+`.
   - [How to use](#how-to-use)
     - [Widget usage](#Widget-usage)
     - [Verifying a response](#Verifying-a-response)
+  - [Upgrading from 1.x](#upgrading-from-1x)
   - [Credits](#credits)
   - [License](#license)
 
@@ -32,7 +33,7 @@ You can get that at https://docs.katcha.eu/
 Set `KATCHA_VERIFY_URL` in your server environment to the HTTPS verification URL supplied by your Katcha operator.
 
 ```php
-use Mohammadv184\Katcha\Katcha;
+use Katcha\Katcha;
 
 $Katcha = new Katcha($siteKey, $secretKey);
 
@@ -67,7 +68,8 @@ After the post, use the class to verify the response.
 You get true or false back:
 
 ```php
-if ($Katcha->verify($_POST["katcha-token"])) {
+$token = $_POST['katcha-token'] ?? null;
+if (is_string($token) && $Katcha->verify($token)) {
     echo "OK!";
 } else {
     echo "FAILED!";
@@ -78,10 +80,14 @@ if ($Katcha->verify($_POST["katcha-token"])) {
 
 To see how invisible mode is working in this library see this [example](https://docs.katcha.eu/plugins)
 
+## Upgrading from 1.x
+
+When upgrading from 1.x, import the client as `Katcha\Katcha`.
+Verification errors now reject the token.
+
 ## Credits
 
-- [Mohammad Abbasi](https://github.com/mohammadv184)
-- [All Contributors](../../contributors)
+- [Katcha contributors](https://github.com/KatchaLabs/katcha-php/graphs/contributors)
 
 ## License
 

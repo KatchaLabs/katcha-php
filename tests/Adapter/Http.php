@@ -1,10 +1,10 @@
 <?php
 
-namespace Mohammadv184\Katcha\Tests\Adapter;
+namespace Katcha\Tests\Adapter;
 
 use GuzzleHttp\Exception\RequestException;
-use Mohammadv184\Katcha\Adapter\Adapter;
-use Mohammadv184\Katcha\Tests\TestCase;
+use Katcha\Adapter\Adapter;
+use Katcha\Tests\TestCase;
 use Prophecy\Argument\Token\ArrayEntryToken;
 
 class Http extends TestCase
@@ -13,7 +13,7 @@ class Http extends TestCase
 
     protected function setUp(): void
     {
-        $this->http = new \Mohammadv184\Katcha\Adapter\Http('site_key', 'secret_key', 'https://httpbin.org/');
+        $this->http = new \Katcha\Adapter\Http('site_key', 'secret_key', 'https://httpbin.org/');
     }
 
     public function testInstance()

@@ -1,6 +1,6 @@
 <?php
 
-namespace Mohammadv184\Katcha\Adapter;
+namespace Katcha\Adapter;
 
 use GuzzleHttp\Exception\GuzzleException;
 

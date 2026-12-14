@@ -1,9 +1,9 @@
 <?php
 
-namespace Mohammadv184\Katcha;
+namespace Katcha;
 
 use GuzzleHttp\Exception\GuzzleException;
-use Mohammadv184\Katcha\Adapter\Http;
+use Katcha\Adapter\Http;
 
 class Katcha
 {
@@ -50,13 +50,6 @@ class Katcha
     protected $theme;
 
     /**
-     * Default returned value from verify function 
-     * when there is an Network or any other unexpected issue.
-     * @var 
-     */
-    protected $verify_exception_value;
-
-    /**
      * Callback function name after challenge is solved
      * @var string
      */
@@ -84,7 +77,6 @@ class Katcha
         $this->lang = $options['lang'] ?? 'fa';
         $this->size = $options['size'] ?? 'normal';
         $this->theme = $options['theme'] ?? 'light';
-        $this->verify_exception_value = $options['verify_exception_value'] ?? false;
         $this->callback = $options['callback'] ?? '';
         $this->verify_url = $options['verify_url'] ?? (getenv('KATCHA_VERIFY_URL') ?: '');
         $this->http = new Http($this->site_key, $this->secret_key, '');
@@ -105,14 +97,18 @@ class Katcha
      */
     public function getWidget(array $options = []): string
     {
+        $escape = static function (string $value): string {
+            return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        };
+
         return sprintf(
             '<div class="katcha" data-site-key="%s" data-color="%s" data-lang="%s" data-size="%s" data-theme="%s" data-callback="%s"></div>',
-            $this->site_key,
-            $options['color'] ?? $this->options['color'] ?? 'normal',
-            $options['lang'] ?? $this->options['lang'] ?? 'fa',
-            $options['size'] ?? $this->options['size'] ?? 'normal',
-            $options['theme'] ?? $this->options['theme'] ?? 'light',
-            $options['callback'] ?? $this->options['callback'] ?? '',
+            $escape($this->site_key),
+            $escape($options['color'] ?? $this->color),
+            $escape($options['lang'] ?? $this->lang),
+            $escape($options['size'] ?? $this->size),
+            $escape($options['theme'] ?? $this->theme),
+            $escape($options['callback'] ?? $this->callback)
         );
     }
 
@@ -125,14 +121,15 @@ class Katcha
     {
         $endpoint = parse_url($this->verify_url);
         if (($endpoint['scheme'] ?? '') !== 'https' || empty($endpoint['host']) ||
-            isset($endpoint['user']) || isset($endpoint['pass']) || $challenge_id === '') {
+            isset($endpoint['user']) || isset($endpoint['pass']) || trim($challenge_id) === '' ||
+            trim($this->site_key) === '' || trim($this->secret_key) === '') {
             return false;
         }
 
         try {
             $response = $this->http->submit($this->verify_url, $challenge_id);
-        } catch (GuzzleException $e) {
-            return $this->verify_exception_value === true;
+        } catch (GuzzleException | \InvalidArgumentException $e) {
+            return false;
         }
         return ($response['success'] ?? false) === true;
     }
